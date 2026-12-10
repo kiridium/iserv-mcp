@@ -159,6 +159,10 @@ Write tools, only when `ISERV_ACCESS` is `readwrite`:
 - `archive_parent_letter` moves one letter to the archive.
 - `confirm_parent_letter` submits that letter's confirmation form to the school.
 
+## Development
+
+`main` is the production branch. Branch from `main` and open one pull request back into `main`. See `CONTRIBUTING.md`.
+
 ## Tests
 
 ```bash
