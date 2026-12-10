@@ -1,33 +1,57 @@
 # IServ MCP
 
-A local MCP server for your own IServ parent account. You sign in through the browser. The server then reads the same portal pages a parent can open: parent letters, notifications, absences, parent-teacher conferences, the timetable, the calendar, the account page, and the messenger overview.
+IServ MCP is a local MCP server for your own IServ parent account. You sign in through the browser. The server then reads the same portal pages a parent can open: parent letters, notifications, absences, parent-teacher conferences, the timetable, the calendar, the account page, and the messenger overview.
 
 These modules have no published API. The server uses the portal session. This project is independent of IServ GmbH. IServ is a trademark of IServ GmbH.
 
-Write access stays off unless you turn it on.
+Write access is off unless you enable it.
 
 ## Installation
 
-Python 3.11 or newer is required.
+This procedure installs the server and starts the first login.
 
-```bash
-python -m venv .venv
-.venv/bin/pip install -e .
-mkdir -p ~/.config/iserv-mcp
-cp credentials.example.json ~/.config/iserv-mcp/credentials.json
-chmod 600 ~/.config/iserv-mcp/credentials.json
-```
+1. If Python 3.11 is not installed, install Python 3.11 or a newer version.
+2. Open a terminal.
+3. Go to the project directory.
+4. Make a virtual environment:
 
-Set `url` in `~/.config/iserv-mcp/credentials.json` to your school address, for example `https://schule.example`. Leave the password out of this file. The login command never asks for it and never stores it.
+   ```bash
+   python -m venv .venv
+   ```
 
-```bash
-.venv/bin/python -m iserv_mcp login
-.venv/bin/python -m iserv_mcp check
-```
+5. Install this project:
 
-`login` opens the IServ page in its own browser window. You enter the account and password there. The server keeps only the session cookie.
+   ```bash
+   .venv/bin/pip install -e .
+   ```
+
+6. Make this directory: `~/.config/iserv-mcp/`.
+7. Copy `credentials.example.json` to `~/.config/iserv-mcp/credentials.json`.
+8. Put the school address in the `url` field.
+9. Do not put a password in the configuration file.
+10. Set the file permissions so that only you can read and write the file:
+
+    ```bash
+    chmod 600 ~/.config/iserv-mcp/credentials.json
+    ```
+
+11. Start the login:
+
+    ```bash
+    .venv/bin/python -m iserv_mcp login
+    ```
+
+    Note: The login command opens the IServ page in a separate browser window. The password stays on that page. The server keeps the session and does not keep the password.
+
+12. Check the login:
+
+    ```bash
+    .venv/bin/python -m iserv_mcp check
+    ```
 
 ## Cursor
+
+Add this entry to your Cursor MCP configuration.
 
 ```json
 {
@@ -49,12 +73,12 @@ After you change this entry, reload the server in the MCP settings.
 
 ## Access
 
-The server reads `ISERV_ACCESS` when it starts.
+The server reads the value of `ISERV_ACCESS` when it starts.
 
 - `read` is the default. Only read tools are registered.
 - `readwrite` also registers `archive_parent_letter` and `confirm_parent_letter`.
 
-Restart the server after you change the value. `session_status` reports whether writes are enabled. `list_endpoints` lists every endpoint and shows which ones the current mode exposes.
+Restart the server after you change the value. `session_status` reports whether writes are enabled. `list_endpoints` lists every endpoint and whether the current mode includes it.
 
 ## Endpoints
 
@@ -85,7 +109,7 @@ Write tools, only when `ISERV_ACCESS` is `readwrite`:
 
 ## Disclaimer
 
-You use this software at your own risk. It is provided as is, without warranty of any kind. The authors and copyright holders accept no liability for damage, data loss, or any other consequence of its use, including actions on a school account such as a submitted confirmation or an archived letter.
+You use this software at your own risk. It is provided "as is", without warranty of any kind. The authors and copyright holders accept no liability for damage, data loss, or any other consequences of its use, including actions on a school account such as confirming or archiving a letter.
 
 The warranty and liability clause in `LICENSE` is the binding text.
 
