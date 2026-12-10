@@ -49,9 +49,13 @@ This procedure installs the server and starts the first login.
     .venv/bin/python -m iserv_mcp check
     ```
 
-## Cursor
+## Clients
 
-Add this entry to your Cursor MCP configuration.
+Use the same server entry in each client. Replace both paths with absolute paths on your machine. Add the entry next to servers that are already in the file. Set `ISERV_ACCESS` to `read` or `readwrite`.
+
+### Cursor
+
+Add the entry to `~/.cursor/mcp.json`, or to `.cursor/mcp.json` in the project.
 
 ```json
 {
@@ -69,7 +73,61 @@ Add this entry to your Cursor MCP configuration.
 }
 ```
 
-After you change this entry, reload the server in the MCP settings.
+Reload the server in the MCP settings after you save the file.
+
+### Claude Desktop
+
+Open the Claude menu, choose Settings, open the Developer tab, and click Edit Config. The file is:
+
+- macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`
+- Windows: `%APPDATA%\Claude\claude_desktop_config.json`
+- Linux: `~/.config/Claude/claude_desktop_config.json`
+
+```json
+{
+  "mcpServers": {
+    "iserv": {
+      "command": "/absolute/path/iserv-mcp/.venv/bin/python",
+      "args": ["-m", "iserv_mcp"],
+      "env": {
+        "ISERV_CONFIG": "/home/you/.config/iserv-mcp/credentials.json",
+        "ISERV_ACCESS": "read"
+      }
+    }
+  }
+}
+```
+
+On Windows, escape backslashes in paths, for example `"C:\\Users\\you\\.config\\iserv-mcp\\credentials.json"`. Quit Claude Desktop completely, then open it again.
+
+### Claude Code
+
+For one project, put the entry in `.mcp.json` at the project root. For every project on this machine, put the same `iserv` object under the top-level `mcpServers` key in `~/.claude.json`.
+
+```json
+{
+  "mcpServers": {
+    "iserv": {
+      "type": "stdio",
+      "command": "/absolute/path/iserv-mcp/.venv/bin/python",
+      "args": ["-m", "iserv_mcp"],
+      "env": {
+        "ISERV_CONFIG": "/home/you/.config/iserv-mcp/credentials.json",
+        "ISERV_ACCESS": "read"
+      }
+    }
+  }
+}
+```
+
+You can add the same server from the terminal. Start a new Claude Code session after you save the file.
+
+```bash
+claude mcp add --scope user --transport stdio iserv \
+  --env ISERV_CONFIG=/home/you/.config/iserv-mcp/credentials.json \
+  --env ISERV_ACCESS=read \
+  -- /absolute/path/iserv-mcp/.venv/bin/python -m iserv_mcp
+```
 
 ## Access
 
