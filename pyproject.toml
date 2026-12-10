@@ -1,0 +1,24 @@
+[project]
+name = "iserv-mcp"
+version = "0.1.0"
+description = "Local MCP server for your own IServ parent account."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+authors = [{ name = "kiridium" }]
+dependencies = [
+  "mcp>=2",
+  "httpx>=0.27",
+  "beautifulsoup4>=4.12",
+  "pyotp>=2.9",
+]
+
+[project.scripts]
+iserv-mcp = "iserv_mcp.__main__:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
